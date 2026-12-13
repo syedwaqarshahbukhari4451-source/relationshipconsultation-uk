@@ -44,9 +44,13 @@
   box-sizing: border-box;
 }
 
+html, body {
+  max-width: 100%;
+  overflow-x: hidden;
+}
+
 html {
   scroll-behavior: smooth;
-  overflow-x: hidden;
 }
 
 body {
@@ -57,7 +61,6 @@ body {
   line-height: 1.65;
   color: var(--slate);
   background-color: var(--cream);
-  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -253,8 +256,9 @@ h1, h2, h3, h4 {
 .brand {
   display: flex;
   align-items: center;
-  gap: 12px;
-  flex-shrink: 0;
+  gap: 10px;
+  min-width: 0;
+  flex: 1 1 auto;
 }
 
 .brand-icon {
@@ -274,6 +278,7 @@ h1, h2, h3, h4 {
 .brand-text {
   display: flex;
   flex-direction: column;
+  min-width: 0;
 }
 
 .brand-name {
@@ -766,6 +771,7 @@ h1, h2, h3, h4 {
 .promo-card img {
   width: 100%;
   height: auto;
+  object-fit: contain;
   display: block;
 }
 
@@ -1439,9 +1445,35 @@ h1, h2, h3, h4 {
   }
 }
 
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+  .header-inner {
+    min-height: 70px;
+    gap: 12px;
+  }
+  .brand-icon {
+    width: 36px;
+    height: 36px;
+  }
+  .brand-name {
+    font-size: clamp(1.02rem, 4.2vw, 1.28rem);
+    white-space: normal;
+  }
+  .brand-tagline {
+    font-size: 0.66rem;
+    line-height: 1.25;
+  }
+  .menu-toggle {
+    flex-shrink: 0;
+    padding: 7px 9px;
+  }
+}
+
 @media (max-width: 640px) {
   .section {
-    padding: 54px 0;
+    padding: 48px 0;
   }
   .services-grid,
   .promo-pair-grid,
@@ -1452,16 +1484,37 @@ h1, h2, h3, h4 {
     flex: 0 0 100%;
   }
   .hero {
-    min-height: 490px;
+    min-height: 460px;
   }
   .hero-container {
-    padding: 46px 14px 54px;
+    padding: 32px 16px 68px;
   }
   .hero-slider {
-    padding: 30px 18px 24px;
+    padding: 26px 16px 24px;
+  }
+  .hero-slides-track {
+    min-height: 220px;
   }
   .hero-arrow {
-    display: none;
+    display: flex;
+    width: 32px;
+    height: 32px;
+    top: auto;
+    bottom: 20px;
+    transform: none;
+  }
+  .hero-arrow--prev {
+    left: calc(50% - 88px);
+  }
+  .hero-arrow--next {
+    right: calc(50% - 88px);
+  }
+  .about-media {
+    padding: 10px 10px 0 0;
+  }
+  .about-media::before {
+    left: 10px;
+    bottom: 10px;
   }
   .about-floating-badge {
     left: 10px;
@@ -1474,11 +1527,11 @@ h1, h2, h3, h4 {
   }
   .floating-actions {
     right: 12px;
-    bottom: 14px;
+    bottom: 12px;
     gap: 8px;
   }
   .fab-btn {
-    padding: 10px 14px;
-    font-size: 0.82rem;
+    padding: 8px 14px;
+    font-size: 13px;
   }
 }
